@@ -187,4 +187,19 @@ final class ReminderStore: ObservableObject {
             let nextKey = Self.cycleKey(for: nextMonth)
             let id = "\(task.id.uuidString)-\(nextKey)-1"
             let trigger = UNCalendarNotificationTrigger(dateMatching: nextComps, repeats: false)
-        
+            center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(tasks) {
+            UserDefaults.standard.set(data, forKey: saveKey)
+        }
+    }
+
+    private func load() {
+        guard let data = UserDefaults.standard.data(forKey: saveKey),
+              let decoded = try? JSONDecoder().decode([CycleTask].self, from: data) else { return }
+        tasks = decoded
+    }
+}
