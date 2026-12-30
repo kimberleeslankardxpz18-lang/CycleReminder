@@ -14,11 +14,10 @@ struct CycleReminderApp: App {
                     store.refreshCyclesForCurrentDate()
                 }
         }
-        .onChange(of: scenePhase) { _, newPhase in
+        .onChange(of: scenePhase) { newPhase in
             if newPhase == .active {
                 store.refreshCyclesForCurrentDate()
             }
         }
     }
 }
-
